@@ -1,0 +1,45 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id           String   @id @default(uuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  role         String   // student, faculty, admin
+  department   String?
+  avatarUrl    String?
+  createdAt    DateTime @default(now())
+
+  student      Student?
+  faculty      Faculty?
+}
+
+model Student {
+  id       String @id
+  user     User   @relation(fields: [id], references: [id])
+  rollNo   String @unique
+  semester Int
+  section  String
+  cgpa     Float?
+}
+
+model Faculty {
+  id          String @id
+  user        User   @relation(fields: [id], references: [id])
+  designation String
+}
+
+model Course {
+  id         String @id @default(uuid())
+  name       String
+  code       String @unique
+  department String
+  credits    Int
+}
